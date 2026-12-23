@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+html.light {
+  --bg-canvas: #f5f4ef;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceae2;
+  --bg-hover: #e5e2d8;
+  --border-subtle: #dcd9ce;
+  --border-strong: #c2beb0;
+  --text-primary: #14171c;
+  --text-secondary: #434954;
+  --text-muted: #5d6470;
+  --accent: #a3e635;
+  --accent-hover: #84cc16;
+  --accent-fg: #0b0d10;
+  --accent-text: #3f6212;
+  --accent-soft: #ecfccb;
+  --warn: #b45309;
+  --warn-border: #d97706;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-border: #dc2626;
+  --danger-soft: #fee2e2;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --focus-ring: #3f6212;
+  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+html.dark {
+  --bg-canvas: #0b0d10;
+  --bg-surface: #12151a;
+  --bg-elevated: #181c23;
+  --bg-hover: #202630;
+  --border-subtle: #232933;
+  --border-strong: #353e4d;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #a3e635;
+  --accent-hover: #bef264;
+  --accent-fg: #0b0d10;
+  --accent-text: #a3e635;
+  --accent-soft: rgba(163, 230, 53, 0.12);
+  --warn: #fbbf24;
+  --warn-border: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --danger: #f87171;
+  --danger-border: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.12);
+  --focus-ring: #a3e635;
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

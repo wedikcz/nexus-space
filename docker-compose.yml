@@ -1,0 +1,40 @@
+services:
+  nexus-x:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: copilotgen-nexus-x
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_PATH: /app/data/nexus.db
+      AI_DEFAULT_BACKEND: ${AI_DEFAULT_BACKEND:-local}
+    volumes:
+      - nexus_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Optional self-hosted LLM backend (start with: docker compose --profile llm up -d)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: copilotgen-ollama
+    profiles: ["llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  nexus_data:
+  ollama_data:

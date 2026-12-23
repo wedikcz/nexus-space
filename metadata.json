@@ -1,0 +1,8 @@
+{
+  "name": "COPILOTGEN NEXUS X",
+  "description": "Exekutivní AI pracovní prostor pro chat, výzkum, obsah, kód, policy a obranný LAN Recon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
